@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HealTech</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #a7f3d0, #ffffff, #93c5fd);
+      overflow-x: hidden;
+    }
+
+    /* Navbar */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    nav h1 {
+      font-size: 28px;
+      font-weight: bold;
+      background: linear-gradient(90deg, #2563eb, #16a34a, #f59e0b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    nav .links a {
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: 500;
+      color: #374151;
+      transition: 0.3s;
+    }
+    nav .links a:hover {
+      color: #2563eb;
+    }
+
+    /* Language dropdown */
+    .lang-select {
+      padding: 6px 10px;
+      border: 1px solid #2563eb;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    /* Login */
+    nav .login {
+      font-size: 30px;
+      cursor: pointer;
+      color: #2563eb;
+      text-align: center;
+    }
+    nav .login span {
+      display: block;
+      font-size: 14px;
+      color: #374151;
+    }
+
+    /* Hero */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 60px 20px;
+      gap: 30px;
+    }
+    @media (min-width: 768px) {
+      .hero {
+        flex-direction: row;
+        justify-content: center;
+        gap: 60px;
+        text-align: left;
+      }
+    }
+
+    /* Doctor image */
+    .doctor {
+      width: 260px;
+      border-radius: 50%;
+      animation: float 3s infinite ease-in-out;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    /* Text */
+    .hero-text h2 {
+      font-size: 54px;
+      font-weight: 900;
+      color: #1e40af;
+    }
+    .hero-text h2 span {
+      background: linear-gradient(90deg, #2563eb, #16a34a, #f59e0b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-text p {
+      font-size: 18px;
+      max-width: 500px;
+      color: #374151;
+      line-height: 1.6;
+    }
+    .quote {
+      display: block;
+      margin-top: 10px;
+      font-style: italic;
+      color: #16a34a;
+    }
+
+    /* Backend status styles */
+    .status-up { background: #ecfdf5; color: #065f46; border-color: #bbf7d0; }
+    .status-down { background: #fff1f2; color: #9f1239; border-color: #fecaca; }
+
+    /* Button */
+    .btn {
+      margin-top: 30px;
+      padding: 18px 45px;
+      background: linear-gradient(90deg, #2563eb, #16a34a);
+      color: #fff;
+      font-size: 20px;
+      font-weight: bold;
+      border: none;
+      border-radius: 40px;
+      cursor: pointer;
+      animation: pulse 1.5s infinite;
+      box-shadow: 0 0 20px rgba(37,99,235,0.6);
+      transition: 0.3s;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    /* Popup */
+    .popup-bg, .login-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+    .popup, .login-popup {
+      background: #fff;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      max-width: 400px;
+      animation: scaleIn 0.4s ease;
+    }
+    @keyframes scaleIn {
+      from { transform: scale(0); }
+      to { transform: scale(1); }
+    }
+    .popup button, .login-popup button {
+      padding: 10px 25px;
+      margin: 8px;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .google { background: #db4437; color: white; }
+    .signup { background: #2563eb; color: white; }
+    .create { background: #16a34a; color: white; }
+
+    /* Footer */
+    footer {
+      background: #1e40af;
+      color: #fff;
+      padding: 15px;
+      text-align: center;
+      margin-top: 40px;
+    }
+    footer a {
+      color: #93c5fd;
+      margin: 0 10px;
+      text-decoration: none;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <h1 id="nav-brand">HealTech</h1>
+    <div class="links">
+      <a href="about.html" id="nav-about">About</a>
+      <a href="services.html" id="nav-services">Services</a>
+      <a href="privacy.html" id="nav-privacy">Privacy</a>
+      <a href="helpline.html" id="nav-helpline">Helpline</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <select class="lang-select" onchange="changeLang(this.value)">
+        <option value="en">English</option>
+        <option value="pa">Punjabi</option>
+        <option value="hi">Hindi</option>
+      </select>
+      
+    </div>
+    <div class="login" onclick="openLogin()">
+      👤
+      <span id="nav-login">Login</span>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <img src="https://i.pinimg.com/736x/0e/4a/11/0e4a111c994200dc7b68d4c210fd659b.jpg"
+         alt="Doctor smiling" class="doctor"/>
+    <div class="hero-text">
+      <h2 id="hero-title">Welcome to <span>HealTech</span></h2>
+      <p>
+        <span id="hero-desc">Bridging the healthcare gap in rural communities.</span>  
+        <span class="quote" id="hero-quote">“Your health, our priority.”</span>
+      </p>
+      <button class="btn" id="hero-btn" onclick="openPopup()">✨ Start Healing ✨</button>
+    </div>
+  </section>
+
+  <!-- Popup -->
+  <div class="popup-bg" id="popup-bg">
+    <div class="popup">
+      <h3 id="popup-title">Healing Starts Here 🌿</h3>
+      <p id="popup-desc">Redirecting you to our services page for better healthcare support.</p>
+      <button onclick="goToServices()" id="popup-btn">Continue</button>
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+ <!-- Login Modal -->
+
+<div class="login-bg" id="login-bg">
+  <div class="login-popup">
+    <h3 id="login-title">Login / Sign Up</h3>
+    <form id="loginForm">
+      <input type="email" id="email" placeholder="Email" required 
+             style="width: 90%; padding: 10px; margin: 10px; border: 1px solid #ccc; border-radius: 8px;"><br>
+      <input type="password" id="password" placeholder="Password" required 
+             style="width: 90%; padding: 10px; margin: 10px; border: 1px solid #ccc; border-radius: 8px;"><br>
+      <button type="submit" class="signup" style="width: 95%;">Login</button>
+    </form>
+    <form id="signupForm" style="display:none; margin-top:10px;">
+      <input type="text" id="name" placeholder="Name" required 
+             style="width: 90%; padding: 10px; margin: 10px; border: 1px solid #ccc; border-radius: 8px;"><br>
+      <input type="email" id="signupEmail" placeholder="Email" required 
+             style="width: 90%; padding: 10px; margin: 10px; border: 1px solid #ccc; border-radius: 8px;"><br>
+      <input type="password" id="signupPassword" placeholder="Password" required 
+             style="width: 90%; padding: 10px; margin: 10px; border: 1px solid #ccc; border-radius: 8px;"><br>
+      <button type="submit" class="create" style="width: 95%;">Sign Up</button>
+    </form>
+    <br>
+    <button onclick="toggleSignup()" id="btn-toggle">Sign Up</button>
+    <button onclick="closeLogin()" id="btn-close">Close</button>
+  </div>
+</div>
+
+
+  <!-- Footer -->
+  <footer>
+    <p id="footer-text">© 2025 HealTech. All Rights Reserved.</p>
+    <a href="privacy.html" id="footer-privacy">Privacy Policy</a> | 
+    <a href="terms.html" id="footer-terms">Terms of Service</a>
+  </footer>
+
+  <script>
+  // Show popup
+  function openPopup() {
+    document.getElementById("popup-bg").style.display = "flex";
+  }
+
+  // Redirect to portal page
+  function goToServices() {
+    window.location.href = "portal.html"; // ✅ make sure you save second page as portal.html
+  }
+
+  // Show login modal
+  function openLogin() {
+    document.getElementById("login-bg").style.display = "flex";
+  }
+
+  // Close login modal
+  function closeLogin() {
+    document.getElementById("login-bg").style.display = "none";
+  }
+
+  // Translations
+  const translations = {
+    en: {
+      about: "About",
+      services: "Services",
+      privacy: "Privacy",
+      helpline: "Helpline",
+      login: "Login",
+      welcome: "Welcome to HealTech",
+      desc: "Bridging the healthcare gap in rural communities.",
+      quote: "Your health, our priority.",
+      start: "✨ Start Healing ✨",
+      popupTitle: "Healing Starts Here 🌿",
+      popupDesc: "Redirecting you to our services page for better healthcare support.",
+      popupBtn: "Continue",
+      loginTitle: "Login / Sign Up",
+      close: "Close",
+      footerText: "© 2025 HealTech. All Rights Reserved.",
+      footerPrivacy: "Privacy Policy",
+      footerTerms: "Terms of Service"
+    },
+    pa: {
+      about: "ਬਾਰੇ",
+      services: "ਸੇਵਾਵਾਂ",
+      privacy: "ਪਰਦੇਦਾਰੀ",
+      helpline: "ਹੈਲਪਲਾਈਨ",
+      login: "ਲਾਗਇਨ",
+      welcome: "ਹੀਲਟੈਕ ਵਿਚ ਤੁਹਾਡਾ ਸੁਆਗਤ ਹੈ",
+      desc: "ਪਿੰਡਾਂ ਵਿੱਚ ਸਿਹਤ ਸੰਭਾਲ ਦੇ ਘਾਟ ਨੂੰ ਪੂਰਾ ਕਰਨਾ।",
+      quote: "ਤੁਹਾਡੀ ਸਿਹਤ, ਸਾਡੀ ਪਹਿਲ।",
+      start: "✨ ਇਲਾਜ ਸ਼ੁਰੂ ਕਰੋ ✨",
+      popupTitle: "ਇਲਾਜ ਇਥੇ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ 🌿",
+      popupDesc: "ਤੁਹਾਨੂੰ ਵਧੀਆ ਸਿਹਤ ਸਮਰਥਨ ਲਈ ਸਾਡੀਆਂ ਸੇਵਾਵਾਂ ਵੱਲ ਰੀਡਾਇਰੈਕਟ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ।",
+      popupBtn: "ਜਾਰੀ ਰੱਖੋ",
+      loginTitle: "ਲਾਗਇਨ / ਸਾਇਨ ਅਪ",
+      close: "ਬੰਦ ਕਰੋ",
+      footerText: "© 2025 ਹੀਲਟੈਕ. ਸਭ ਹੱਕ ਰਾਖਵੇਂ ਹਨ।",
+      footerPrivacy: "ਪਰਦੇਦਾਰੀ ਨੀਤੀ",
+      footerTerms: "ਸੇਵਾ ਦੀਆਂ ਸ਼ਰਤਾਂ"
+    },
+    hi: {
+      about: "परिचय",
+      services: "सेवाएँ",
+      privacy: "गोपनीयता",
+      helpline: "हेल्पलाइन",
+      login: "लॉगिन",
+      welcome: "हीलटेक में आपका स्वागत है",
+      desc: "ग्रामीण समुदायों में स्वास्थ्य देखभाल की खाई को पाटना।",
+      quote: "आपका स्वास्थ्य, हमारी प्राथमिकता।",
+      start: "✨ उपचार शुरू करें ✨",
+      popupTitle: "उपचार यहीं से शुरू होता है 🌿",
+      popupDesc: "आपको बेहतर स्वास्थ्य समर्थन के लिए हमारी सेवाओं पेज पर भेजा जा रहा है।",
+      popupBtn: "जारी रखें",
+      loginTitle: "लॉगिन / साइन अप",
+      close: "बंद करें",
+      footerText: "© 2025 हीलटेक. सर्वाधिकार सुरक्षित।",
+      footerPrivacy: "गोपनीयता नीति",
+      footerTerms: "सेवा की शर्तें"
+    }
+  };
+
+  function changeLang(lang) {
+    localStorage.setItem("language", lang);
+    applyTranslations(lang);
+    document.querySelector(".lang-select").value = lang;
+  }
+
+  function applyTranslations(lang) {
+    const t = translations[lang] || translations.en;
+    document.getElementById("nav-about").innerText = t.about;
+    document.getElementById("nav-services").innerText = t.services;
+    document.getElementById("nav-privacy").innerText = t.privacy;
+    document.getElementById("nav-helpline").innerText = t.helpline;
+    document.getElementById("nav-login").innerText = t.login;
+    document.getElementById("hero-title").innerHTML = t.welcome.replace("HealTech","<span>HealTech</span>");
+    document.getElementById("hero-desc").innerText = t.desc;
+    document.getElementById("hero-quote").innerText = t.quote;
+    document.getElementById("hero-btn").innerText = t.start;
+    document.getElementById("popup-title").innerText = t.popupTitle;
+    document.getElementById("popup-desc").innerText = t.popupDesc;
+    document.getElementById("popup-btn").innerText = t.popupBtn;
+    document.getElementById("login-title").innerText = t.loginTitle;
+    document.getElementById("btn-close").innerText = t.close;
+    document.getElementById("footer-text").innerText = t.footerText;
+    document.getElementById("footer-privacy").innerText = t.footerPrivacy;
+    document.getElementById("footer-terms").innerText = t.footerTerms;
+  }
+
+  window.onload = function() {
+    const savedLang = localStorage.getItem("language") || "en";
+    document.querySelector(".lang-select").value = savedLang;
+    applyTranslations(savedLang);
+  };
+
+  // Toggle between login and signup forms
+  function toggleSignup() {
+    const loginForm = document.getElementById("loginForm");
+    const signupForm = document.getElementById("signupForm");
+    const btnToggle = document.getElementById("btn-toggle");
+    if (signupForm.style.display === "none") {
+      signupForm.style.display = "block";
+      loginForm.style.display = "none";
+      btnToggle.innerText = "Login";
+    } else {
+      signupForm.style.display = "none";
+      loginForm.style.display = "block";
+      btnToggle.innerText = "Sign Up";
+    }
+  }
+
+  // Handle login form submission
+  document.getElementById("loginForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+    let email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+    // normalize email to avoid case/whitespace mismatch with backend
+    email = email.toLowerCase().trim();
+
+    // basic validation
+    if (!validateEmail(email)) {
+      alert('Please enter a valid email address');
+      return;
+    }
+
+    // suggest domain fixes for common typos
+    const suggestion = suggestEmailCorrection(email);
+    if (suggestion && suggestion !== email) {
+      const use = confirm(`Did you mean ${suggestion}? Click OK to use it or Cancel to keep your input.`);
+      if (use) email = suggestion;
+    }
+    try {
+      const response = await fetch("http://localhost:3000/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password })
+      });
+      const data = await response.json();
+      if (response.ok) {
+        alert("✅ Login successful! Welcome " + data.user.email);
+        closeLogin();
+        localStorage.setItem("token", data.token);
+        window.location.href = "portal.html";
+      } else {
+        alert("❌ " + data.message);
+      }
+    } catch (err) {
+      alert("⚠ Backend not running. Please start Node.js server.");
+    }
+  });
+
+  // Handle signup form submission
+  document.getElementById("signupForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+  const name = document.getElementById("name").value;
+  let email = document.getElementById("signupEmail").value;
+  const password = document.getElementById("signupPassword").value;
+  // normalize email before sending to backend
+  email = email.toLowerCase().trim();
+
+    if (!validateEmail(email)) {
+      alert('Please enter a valid email address');
+      return;
+    }
+
+    const suggestion2 = suggestEmailCorrection(email);
+    if (suggestion2 && suggestion2 !== email) {
+      const use2 = confirm(`Did you mean ${suggestion2}? Click OK to use it or Cancel to keep your input.`);
+      if (use2) email = suggestion2;
+    }
+    try {
+      const response = await fetch("http://localhost:3000/api/auth/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, password })
+      });
+      const data = await response.json();
+      if (response.ok) {
+        alert("✅ Registration successful! You can now log in.");
+        toggleSignup();
+      } else {
+        alert("❌ " + data.message);
+      }
+    } catch (err) {
+      alert("⚠ Backend not running. Please start Node.js server.");
+    }
+  });
+
+  // Backend status polling
+  async function checkBackend() {
+    const el = document.getElementById('backend-status');
+    try {
+      const res = await fetch('http://localhost:3000/');
+      if (res.ok) {
+        el.innerText = 'Backend: Up';
+        el.classList.remove('status-down');
+        el.classList.add('status-up');
+        return true;
+      }
+    } catch (err) {
+      // ignore
+    }
+    el.innerText = 'Backend: Down';
+    el.classList.remove('status-up');
+    el.classList.add('status-down');
+    return false;
+  }
+
+  // Start polling every 5s
+  checkBackend();
+  setInterval(checkBackend, 5000);
+
+  // Helper: basic email validation
+  function validateEmail(email) {
+    const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return re.test(email);
+  }
+
+  // Helper: suggest common domain corrections (gamil.com -> gmail.com etc.)
+  function suggestEmailCorrection(email) {
+    const common = {
+      'gamil.com': 'gmail.com',
+      'gmial.com': 'gmail.com',
+      'hotmial.com': 'hotmail.com',
+      'hotmai.com': 'hotmail.com',
+      'yaho.com': 'yahoo.com'
+    };
+    const parts = email.split('@');
+    if (parts.length !== 2) return email;
+    const domain = parts[1];
+    if (common[domain]) return parts[0] + '@' + common[domain];
+    return email;
+  }
+</script>
+
+</body>
+</html>
